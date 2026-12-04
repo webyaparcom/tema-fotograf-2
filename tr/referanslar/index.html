@@ -53,7 +53,7 @@
   <link rel="stylesheet" href="/src/mx-ui.css?v=1e0459e3" />
   <link rel="stylesheet" href="/src/material-symbols-outlined.css?v=627a4927" />
   
-  <link rel="stylesheet" href="/src/cookie.css?v=86fd23c5" />
+  <link rel="stylesheet" href="/src/cookie.css?v=6c3fbe06" />
   <link rel="stylesheet" href="/src/swiper-bundle.min.css?v=ca16ef6e" />
   <link rel="shortcut icon" href="/img/icon.png?v=6f905fa2" type="image/png" />
   <link rel="apple-touch-icon" href="/img/icon.png" />
@@ -101,7 +101,7 @@
         "@type": "ImageObject",
         "url": "https://fotograf-2.webyapar.com/img/logo.png"
       },
-      "dateModified": "2026-11-16T11:51:34.185Z",
+      "dateModified": "2026-12-03T21:48:43.150Z",
       "breadcrumb": {
         "@id": "https://fotograf-2.webyapar.com/tr/referanslar/#breadcrumb"
       }
@@ -128,7 +128,8 @@
 }
 </script>
   
-<link rel="stylesheet" href="style.css?v=5a6011ad">
+  <meta name="mx-cerez-simge" content="gizle" />
+<link rel="stylesheet" href="style.css?v=d8402633">
 </head>
 
 <body>
@@ -150,14 +151,20 @@
       }
     })();
   </script>
-  <div id="header"><div class="h0000-db" id="db-k8db01" role="region" aria-label="Demo site uyarısı" data-tone="info" style="--db-bg:var(--mx-site-text, #1b1b1b);--db-fg:var(--mx-site-bg, #ffffff)">
-  <span class="material-symbols-outlined h0000-db-icon" aria-hidden="true">info</span>
-  <p class="h0000-db-text">Bu bir demo sitedir — içerik kurgusaldır, ödeme alınmaz</p>
-  <a class="h0000-db-cta" href="https://webyapar.com/temalar" target="_blank" rel="noopener noreferrer">
-    <span>Bu temayı iste</span><span class="mx-visually-hidden"> (yeni sekmede açılır)</span>
-    <span class="material-symbols-outlined mx-flip h0000-db-arrow" aria-hidden="true">arrow_forward</span>
-  </a>
-  
+  <div id="header"><div class="h0000-db" id="db-k8db01" data-tone="info" style="--db-bg:var(--mx-site-text, #1b1b1b);--db-fg:var(--mx-site-bg, #ffffff)" hidden>
+  <div class="h0000-db-kutu" role="dialog" aria-modal="true" aria-labelledby="db-k8db01-b" aria-describedby="db-k8db01-m" aria-label="Demo site uyarısı">
+    <span class="material-symbols-outlined h0000-db-icon" aria-hidden="true">info</span>
+    <p class="h0000-db-baslik" id="db-k8db01-b">Demo site</p>
+    <p class="h0000-db-text" id="db-k8db01-m">Bu bir demo sitedir — içerik kurgusaldır, ödeme alınmaz</p>
+    <div class="h0000-db-eylem">
+      <button type="button" class="h0000-db-ok" data-db-ok>Anladım</button>
+      <a class="h0000-db-cta" href="https://webyapar.com/temalar" target="_blank" rel="noopener noreferrer">
+        <span>Bu temayı iste</span><span class="mx-visually-hidden"> (yeni sekmede açılır)</span>
+        <span class="material-symbols-outlined mx-flip h0000-db-arrow" aria-hidden="true">arrow_forward</span>
+      </a>
+      
+    </div>
+  </div>
 </div>
 <script defer src="https://webyapar.com/api/portal/tema-hata.js"></script>
 
@@ -168,65 +175,84 @@
     if (!kok) {
       return;
     }
-    var itilenler = [];
-    var gorulen = [];
+    var ANAHTAR = "mx-demo-onay";
+    var CEREZ = "mx_demo_onay";
 
-    function ustaTasi() {
-      var govde = document.body;
-      if (!govde || kok.parentNode === govde) {
+    function webyaparMi(host) {
+      host = String(host || "").toLowerCase();
+      return host === "webyapar.com" || host === "www.webyapar.com";
+    }
+    function hostAl(adres) {
+      try { return new URL(adres).hostname; } catch (e) { return ""; }
+    }
+    function webyaparIcinde() {
+      if (webyaparMi(location.hostname)) {
+        return true;
+      }
+      var cercevede = false;
+      try { cercevede = window.self !== window.top; } catch (e) { cercevede = true; }
+      if (!cercevede) {
+        return false;
+      }
+      var atalar = location.ancestorOrigins;
+      if (atalar && atalar.length) {
+        for (var i = 0; i < atalar.length; i++) {
+          if (webyaparMi(hostAl(atalar[i]))) { return true; }
+        }
+      }
+      return webyaparMi(hostAl(document.referrer));
+    }
+    function onayliMi() {
+      try { if (localStorage.getItem(ANAHTAR) === "1") { return true; } } catch (e) {}
+      return document.cookie.split(/;\s*/).indexOf(CEREZ + "=1") !== -1;
+    }
+    function onayla() {
+      try { localStorage.setItem(ANAHTAR, "1"); } catch (e) {}
+      var alan = /(^|\.)webyapar\.com$/i.test(location.hostname) ? "; domain=.webyapar.com" : "";
+      document.cookie = CEREZ + "=1; max-age=31536000; path=/; SameSite=Lax" + alan + (location.protocol === "https:" ? "; Secure" : "");
+    }
+
+    if (webyaparIcinde() || onayliMi()) {
+      kok.parentNode.removeChild(kok);
+      return;
+    }
+
+    var ok = kok.querySelector("[data-db-ok]");
+    var onceki = document.activeElement;
+    if (document.body && kok.parentNode !== document.body) {
+      document.body.appendChild(kok);
+    }
+    kok.hidden = false;
+    var eskiTasma = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+
+    function kapat() {
+      onayla();
+      document.documentElement.style.overflow = eskiTasma;
+      document.removeEventListener("keydown", tus, true);
+      if (kok.parentNode) { kok.parentNode.removeChild(kok); }
+      if (onceki && onceki.focus) { try { onceki.focus(); } catch (e) {} }
+    }
+    function tus(e) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        kapat();
         return;
       }
-      var ilk = document.getElementById("header");
-      if (ilk && ilk.parentNode === govde) {
-        govde.insertBefore(kok, ilk);
-      } else {
-        govde.insertBefore(kok, govde.firstChild);
+      if (e.key !== "Tab") {
+        return;
       }
+      var odak = kok.querySelectorAll("button, a[href]");
+      if (!odak.length) { return; }
+      var ilk = odak[0], son = odak[odak.length - 1];
+      if (e.shiftKey && document.activeElement === ilk) { e.preventDefault(); son.focus(); }
+      else if (!e.shiftKey && document.activeElement === son) { e.preventDefault(); ilk.focus(); }
     }
-
-    function adayMi(el) {
-      if (el === kok || kok.contains(el) || el.nodeType !== 1) {
-        return false;
-      }
-      var cs = window.getComputedStyle(el);
-      if ((cs.position !== "fixed" && cs.position !== "sticky") || cs.display === "none") {
-        return false;
-      }
-      
-      return parseFloat(cs.top) === 0 && el.offsetHeight > 0 && el.offsetHeight <= 200;
+    if (ok) {
+      ok.addEventListener("click", kapat);
+      setTimeout(function () { ok.focus(); }, 50);
     }
-
-    function it() {
-      var h = kok.offsetHeight;
-      document.documentElement.style.setProperty("--mx-demo-bandi-h", h + "px");
-      var liste = document.querySelectorAll("#header *, body > *");
-      for (var i = 0; i < liste.length; i++) {
-        var el = liste[i];
-        if (gorulen.indexOf(el) !== -1) {
-          continue;
-        }
-        if (adayMi(el)) {
-          gorulen.push(el);
-          itilenler.push(el);
-        }
-      }
-      for (var j = 0; j < itilenler.length; j++) {
-        itilenler[j].style.top = h + "px";
-      }
-    }
-
-    ustaTasi();
-    it();
-    window.addEventListener("load", function () {
-      ustaTasi();
-      it();
-      setTimeout(it, 400);
-      setTimeout(it, 1500);
-    });
-    window.addEventListener("resize", it);
-    if (window.ResizeObserver) {
-      new window.ResizeObserver(it).observe(kok);
-    }
+    document.addEventListener("keydown", tus, true);
   })();
 </script>
 <div class="h0001">
@@ -463,7 +489,7 @@
   <div id="content"><section class="b0000-acilis-sahne-gecis" aria-labelledby="b0000-acilis-sahne-gecis-yov16r-b">
   <div class="b0000-acilis-sahne-gecis-ic">
     
-    <div class="b0000-acilis-sahne-gecis-sahne"><div class="b0000-acilis-sahne-gecis-kareler"><figure class="b0000-acilis-sahne-gecis-kare b0000-acilis-sahne-gecis-kare--aktif" data-kare><img class="b0000-acilis-sahne-gecis-foto" src="/img/portfolyo-galeri-11.webp" alt="Rüzgârın çizdiği kum tepeleri" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async" /></figure><figure class="b0000-acilis-sahne-gecis-kare" data-kare aria-hidden="true"><img class="b0000-acilis-sahne-gecis-foto" src="/img/portfolyo-galeri-3.webp" alt="Yukarıdan sarmal merdiven" width="1920" height="1080" loading="lazy" decoding="async" /></figure><figure class="b0000-acilis-sahne-gecis-kare" data-kare aria-hidden="true"><img class="b0000-acilis-sahne-gecis-foto" src="/img/portfolyo-galeri-12.webp" alt="Sakin suda ahşap tekne" width="1920" height="1080" loading="lazy" decoding="async" /></figure><figure class="b0000-acilis-sahne-gecis-kare" data-kare aria-hidden="true"><img class="b0000-acilis-sahne-gecis-foto" src="/img/portfolyo-galeri-8.webp" alt="Su damlalı yaprak" width="1920" height="1080" loading="lazy" decoding="async" /></figure><figure class="b0000-acilis-sahne-gecis-kare" data-kare aria-hidden="true"><img class="b0000-acilis-sahne-gecis-foto" src="/img/portfolyo-galeri-1.webp" alt="Sisli dağlar" width="1920" height="1080" loading="lazy" decoding="async" /></figure><figure class="b0000-acilis-sahne-gecis-kare" data-kare aria-hidden="true"><img class="b0000-acilis-sahne-gecis-foto" src="/img/portfolyo-galeri-7.webp" alt="Gece şehir silueti" width="1920" height="1080" loading="lazy" decoding="async" /></figure></div><div class="b0000-acilis-sahne-gecis-perde" aria-hidden="true"></div><div class="b0000-acilis-sahne-gecis-yazi b0000-acilis-sahne-gecis-gir"><p class="b0000-acilis-sahne-gecis-ust">Portföy · seçki 2026</p><h1 class="b0000-acilis-sahne-gecis-h1" id="b0000-acilis-sahne-gecis-yov16r-b">Altı kare, altı sessizlik</h1><p class="b0000-acilis-sahne-gecis-metin">Küçük resimlere dokunun ya da ok tuşlarını kullanın. Görseller temsilîdir.</p><div class="b0000-acilis-sahne-gecis-cta"><a class="b0000-acilis-sahne-gecis-dugme" href="/tr/teklif-al/">Çekim planla<span class="material-symbols-outlined mx-flip" aria-hidden="true">arrow_forward</span></a></div></div><div class="b0000-acilis-sahne-gecis-taban"><p class="b0000-acilis-sahne-gecis-altyazi" data-altyazi><span class="b0000-acilis-sahne-gecis-aikon material-symbols-outlined" aria-hidden="true">photo_camera</span><span data-altmetin>Çöl · öğle sonrası</span></p><p class="b0000-acilis-sahne-gecis-sayac" aria-hidden="true"><b data-no>1</b><span class="b0000-acilis-sahne-gecis-bolu">/</span><span>6</span></p><div class="b0000-acilis-sahne-gecis-ray" role="group" aria-label="Tanıtım slaytları"><button type="button" class="b0000-acilis-sahne-gecis-kucuk" data-sahne="0" data-etiket="Çöl · öğle sonrası" aria-current="true" aria-label="Çöl · öğle sonrası"><img class="b0000-acilis-sahne-gecis-kfoto" src="/img/portfolyo-galeri-11.webp" alt="" width="176" height="120" loading="lazy" decoding="async" /><span class="b0000-acilis-sahne-gecis-kbar" aria-hidden="true"></span></button><button type="button" class="b0000-acilis-sahne-gecis-kucuk" data-sahne="1" data-etiket="Mimari · sarmal" aria-label="Mimari · sarmal"><img class="b0000-acilis-sahne-gecis-kfoto" src="/img/portfolyo-galeri-3.webp" alt="" width="176" height="120" loading="lazy" decoding="async" /><span class="b0000-acilis-sahne-gecis-kbar" aria-hidden="true"></span></button><button type="button" class="b0000-acilis-sahne-gecis-kucuk" data-sahne="2" data-etiket="Kıyı · durgun su" aria-label="Kıyı · durgun su"><img class="b0000-acilis-sahne-gecis-kfoto" src="/img/portfolyo-galeri-12.webp" alt="" width="176" height="120" loading="lazy" decoding="async" /><span class="b0000-acilis-sahne-gecis-kbar" aria-hidden="true"></span></button><button type="button" class="b0000-acilis-sahne-gecis-kucuk" data-sahne="3" data-etiket="Doğa · makro" aria-label="Doğa · makro"><img class="b0000-acilis-sahne-gecis-kfoto" src="/img/portfolyo-galeri-8.webp" alt="" width="176" height="120" loading="lazy" decoding="async" /><span class="b0000-acilis-sahne-gecis-kbar" aria-hidden="true"></span></button><button type="button" class="b0000-acilis-sahne-gecis-kucuk" data-sahne="4" data-etiket="Manzara · katmanlar" aria-label="Manzara · katmanlar"><img class="b0000-acilis-sahne-gecis-kfoto" src="/img/portfolyo-galeri-1.webp" alt="" width="176" height="120" loading="lazy" decoding="async" /><span class="b0000-acilis-sahne-gecis-kbar" aria-hidden="true"></span></button><button type="button" class="b0000-acilis-sahne-gecis-kucuk" data-sahne="5" data-etiket="Şehir · gece" aria-label="Şehir · gece"><img class="b0000-acilis-sahne-gecis-kfoto" src="/img/portfolyo-galeri-7.webp" alt="" width="176" height="120" loading="lazy" decoding="async" /><span class="b0000-acilis-sahne-gecis-kbar" aria-hidden="true"></span></button></div></div></div>
+    <div class="b0000-acilis-sahne-gecis-sahne"><div class="b0000-acilis-sahne-gecis-kareler"><figure class="b0000-acilis-sahne-gecis-kare b0000-acilis-sahne-gecis-kare--aktif" data-kare><img class="b0000-acilis-sahne-gecis-foto" src="/img/portfolyo-galeri-11.webp" alt="Rüzgârın çizdiği kum tepeleri" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async" /></figure><figure class="b0000-acilis-sahne-gecis-kare" data-kare aria-hidden="true"><img class="b0000-acilis-sahne-gecis-foto" src="/img/portfolyo-galeri-3.webp" alt="Yukarıdan sarmal merdiven" width="1920" height="1080" loading="lazy" decoding="async" /></figure><figure class="b0000-acilis-sahne-gecis-kare" data-kare aria-hidden="true"><img class="b0000-acilis-sahne-gecis-foto" src="/img/portfolyo-galeri-12.webp" alt="Sakin suda ahşap tekne" width="1920" height="1080" loading="lazy" decoding="async" /></figure><figure class="b0000-acilis-sahne-gecis-kare" data-kare aria-hidden="true"><img class="b0000-acilis-sahne-gecis-foto" src="/img/portfolyo-galeri-8.webp" alt="Su damlalı yaprak" width="1920" height="1080" loading="lazy" decoding="async" /></figure><figure class="b0000-acilis-sahne-gecis-kare" data-kare aria-hidden="true"><img class="b0000-acilis-sahne-gecis-foto" src="/img/portfolyo-galeri-1.webp" alt="Sisli dağlar" width="1920" height="1080" loading="lazy" decoding="async" /></figure><figure class="b0000-acilis-sahne-gecis-kare" data-kare aria-hidden="true"><img class="b0000-acilis-sahne-gecis-foto" src="/img/portfolyo-galeri-7.webp" alt="Gece şehir silueti" width="1920" height="1080" loading="lazy" decoding="async" /></figure></div><div class="b0000-acilis-sahne-gecis-perde" aria-hidden="true"></div><div class="b0000-acilis-sahne-gecis-yazi b0000-acilis-sahne-gecis-gir"><p class="b0000-acilis-sahne-gecis-ust">Portföy · seçki 2026</p><h1 class="b0000-acilis-sahne-gecis-h1" id="b0000-acilis-sahne-gecis-yov16r-b">Portföy</h1><p class="b0000-acilis-sahne-gecis-metin">Küçük resimlere dokunun ya da ok tuşlarını kullanın. Görseller temsilîdir.</p><div class="b0000-acilis-sahne-gecis-cta"><a class="b0000-acilis-sahne-gecis-dugme" href="/tr/teklif-al/">Çekim planla<span class="material-symbols-outlined mx-flip" aria-hidden="true">arrow_forward</span></a></div></div><div class="b0000-acilis-sahne-gecis-taban"><p class="b0000-acilis-sahne-gecis-altyazi" data-altyazi><span class="b0000-acilis-sahne-gecis-aikon material-symbols-outlined" aria-hidden="true">photo_camera</span><span data-altmetin>Çöl · öğle sonrası</span></p><p class="b0000-acilis-sahne-gecis-sayac" aria-hidden="true"><b data-no>1</b><span class="b0000-acilis-sahne-gecis-bolu">/</span><span>6</span></p><div class="b0000-acilis-sahne-gecis-ray" role="group" aria-label="Tanıtım slaytları"><button type="button" class="b0000-acilis-sahne-gecis-kucuk" data-sahne="0" data-etiket="Çöl · öğle sonrası" aria-current="true" aria-label="Çöl · öğle sonrası"><img class="b0000-acilis-sahne-gecis-kfoto" src="/img/portfolyo-galeri-11.webp" alt="" width="176" height="120" loading="lazy" decoding="async" /><span class="b0000-acilis-sahne-gecis-kbar" aria-hidden="true"></span></button><button type="button" class="b0000-acilis-sahne-gecis-kucuk" data-sahne="1" data-etiket="Mimari · sarmal" aria-label="Mimari · sarmal"><img class="b0000-acilis-sahne-gecis-kfoto" src="/img/portfolyo-galeri-3.webp" alt="" width="176" height="120" loading="lazy" decoding="async" /><span class="b0000-acilis-sahne-gecis-kbar" aria-hidden="true"></span></button><button type="button" class="b0000-acilis-sahne-gecis-kucuk" data-sahne="2" data-etiket="Kıyı · durgun su" aria-label="Kıyı · durgun su"><img class="b0000-acilis-sahne-gecis-kfoto" src="/img/portfolyo-galeri-12.webp" alt="" width="176" height="120" loading="lazy" decoding="async" /><span class="b0000-acilis-sahne-gecis-kbar" aria-hidden="true"></span></button><button type="button" class="b0000-acilis-sahne-gecis-kucuk" data-sahne="3" data-etiket="Doğa · makro" aria-label="Doğa · makro"><img class="b0000-acilis-sahne-gecis-kfoto" src="/img/portfolyo-galeri-8.webp" alt="" width="176" height="120" loading="lazy" decoding="async" /><span class="b0000-acilis-sahne-gecis-kbar" aria-hidden="true"></span></button><button type="button" class="b0000-acilis-sahne-gecis-kucuk" data-sahne="4" data-etiket="Manzara · katmanlar" aria-label="Manzara · katmanlar"><img class="b0000-acilis-sahne-gecis-kfoto" src="/img/portfolyo-galeri-1.webp" alt="" width="176" height="120" loading="lazy" decoding="async" /><span class="b0000-acilis-sahne-gecis-kbar" aria-hidden="true"></span></button><button type="button" class="b0000-acilis-sahne-gecis-kucuk" data-sahne="5" data-etiket="Şehir · gece" aria-label="Şehir · gece"><img class="b0000-acilis-sahne-gecis-kfoto" src="/img/portfolyo-galeri-7.webp" alt="" width="176" height="120" loading="lazy" decoding="async" /><span class="b0000-acilis-sahne-gecis-kbar" aria-hidden="true"></span></button></div></div></div>
   </div>
 </section>
 
@@ -672,15 +698,15 @@
   <p class="f0002-dk-text">Bu demo <bdi class="f0002-dk-brand" dir="ltr">Webyapar</bdi> tarafından hazırlanmıştır — <a class="f0002-dk-cta" href="https://webyapar.com/temalar#fotograf-2" target="_blank" rel="noopener noreferrer"><span>Bu temayı iste</span><span class="mx-visually-hidden"> (yeni sekmede açılır)</span><span class="material-symbols-outlined mx-flip f0002-dk-arrow" aria-hidden="true">arrow_forward</span></a></p>
 </div>
 
-<nav class="wm-yasal" aria-label="Kurumsal ve Yasal" style="box-sizing:border-box;width:100%;max-width:100%;padding:12px 16px;background:#0C0F13;color:#ECEAE6;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere"><strong style="color:#ECEAE6">Kurumsal ve Yasal</strong><a href="/tr/misyon/" style="color:#ECEAE6;padding:6px 0;text-decoration:underline;min-width:0">Misyon</a><a href="/tr/vizyon/" style="color:#ECEAE6;padding:6px 0;text-decoration:underline;min-width:0">Vizyon</a><a href="/tr/kalitepolitikamiz/" style="color:#ECEAE6;padding:6px 0;text-decoration:underline;min-width:0">Kalite Politikamız</a><a href="/tr/gizlilikpolitikasi/" style="color:#ECEAE6;padding:6px 0;text-decoration:underline;min-width:0">Gizlilik Politikası</a><a href="/tr/kisiselveriler/" style="color:#ECEAE6;padding:6px 0;text-decoration:underline;min-width:0">Kişisel Veriler</a><a href="/tr/kullanicahaklari/" style="color:#ECEAE6;padding:6px 0;text-decoration:underline;min-width:0">Kullanıcı Hakları</a><a href="/tr/yasaluyari/" style="color:#ECEAE6;padding:6px 0;text-decoration:underline;min-width:0">Yasal Uyarı</a></nav></div>
+<nav class="wm-yasal" aria-label="Kurumsal ve Yasal" style="box-sizing:border-box;width:100%;max-width:100%;padding:12px 16px;background:#0C0F13;color:#ECEAE6;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere"><strong style="color:#ECEAE6">Kurumsal ve Yasal</strong><a href="/tr/misyon/" style="color:#ECEAE6;padding:6px 0;text-decoration:underline;min-width:0">Misyon</a><a href="/tr/vizyon/" style="color:#ECEAE6;padding:6px 0;text-decoration:underline;min-width:0">Vizyon</a><a href="/tr/kalitepolitikamiz/" style="color:#ECEAE6;padding:6px 0;text-decoration:underline;min-width:0">Kalite Politikamız</a><a href="/tr/gizlilikpolitikasi/" style="color:#ECEAE6;padding:6px 0;text-decoration:underline;min-width:0">Gizlilik Politikası</a><a href="/tr/kisiselveriler/" style="color:#ECEAE6;padding:6px 0;text-decoration:underline;min-width:0">Kişisel Veriler</a><a href="/tr/kullanicahaklari/" style="color:#ECEAE6;padding:6px 0;text-decoration:underline;min-width:0">Kullanıcı Hakları</a><a href="/tr/yasaluyari/" style="color:#ECEAE6;padding:6px 0;text-decoration:underline;min-width:0">Yasal Uyarı</a><a href="#" role="button" class="wm-cerez-tercih" data-mx-cerez-tercih style="color:#ECEAE6;padding:6px 0;text-decoration:underline;min-width:0">Çerez Tercihleri</a></nav></div>
 
   
 
   <script defer src="/src/swiper-bundle.min.js"></script>
   <script defer src="/src/mx-ui.js?v=7c1713d5"></script>
-  <script defer src="/src/mx-store.js?v=76e4af87"></script>
+  <script defer src="/src/mx-store.js?v=f12466fe"></script>
   <script defer type="text/javascript" src="/src/js.js?v=b2eba89f"></script>
-  <script defer src="/src/cookie.js?v=120cf97b"></script>
+  <script defer src="/src/cookie.js?v=2d1346e5"></script>
 
 </body>
 
