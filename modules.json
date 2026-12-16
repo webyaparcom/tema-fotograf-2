@@ -406,10 +406,10 @@
           "ru": "Номер разрешительного документа"
         },
         "permitDemo": {
-          "tr": "Yetki belgesi no: örnek ilan (DEMO)",
-          "en": "Authorization no.: sample listing (DEMO)",
+          "tr": "Yetki belgesi no: örnek ilan",
+          "en": "Authorization no.: sample listing",
           "ar": "رقم شهادة التفويض: إعلان تجريبي (عرض توضيحي)",
-          "de": "Zulassungsnr.: Beispielanzeige (DEMO)",
+          "de": "Zulassungsnr.: Beispielanzeige",
           "ru": "Номер разрешения: пример объявления (ДЕМО)"
         },
         "perMonth": {
@@ -434,11 +434,11 @@
           "ru": "Дата размещения"
         },
         "demoNote": {
-          "tr": "Bu sayfadaki ilanlar kurgusaldır; yetki belgesi numaraları örnektir (DEMO).",
-          "en": "Listings on this page are fictional; authorization numbers are samples (DEMO).",
+          "tr": "Bu sayfadaki ilanlar kurgusaldır; yetki belgesi numaraları örnektir.",
+          "en": "Listings on this page are fictional; authorization numbers are samples.",
           "ar": "الإعلانات في هذه الصفحة وهمية، وأرقام شهادات التفويض أمثلة فقط (عرض توضيحي).",
-          "de": "Die Anzeigen auf dieser Seite sind fiktiv; die Genehmigungsnummern sind Beispiele (DEMO).",
-          "ru": "Объявления на этой странице вымышлены; номера разрешений приведены в качестве примеров (DEMO)."
+          "de": "Die Anzeigen auf dieser Seite sind fiktiv; die Genehmigungsnummern sind Beispiele.",
+          "ru": "Объявления на этой странице вымышлены; номера разрешений приведены в качестве примеров."
         }
       },
       "version": "1.0.0",
@@ -1370,10 +1370,10 @@
           "ru": "Номер разрешительного документа"
         },
         "permitDemo": {
-          "tr": "Yetki belgesi no: örnek ilan (DEMO)",
-          "en": "Authorization no.: sample listing (DEMO)",
+          "tr": "Yetki belgesi no: örnek ilan",
+          "en": "Authorization no.: sample listing",
           "ar": "رقم شهادة التفويض: إعلان تجريبي (عرض توضيحي)",
-          "de": "Zulassungsnr.: Beispielanzeige (DEMO)",
+          "de": "Zulassungsnr.: Beispielanzeige",
           "ru": "Номер разрешения: пример объявления (ДЕМО)"
         },
         "perMonth": {
@@ -1398,11 +1398,11 @@
           "ru": "Дата размещения"
         },
         "demoNote": {
-          "tr": "Bu sayfadaki ilanlar kurgusaldır; yetki belgesi numaraları örnektir (DEMO).",
-          "en": "Listings on this page are fictional; authorization numbers are samples (DEMO).",
+          "tr": "Bu sayfadaki ilanlar kurgusaldır; yetki belgesi numaraları örnektir.",
+          "en": "Listings on this page are fictional; authorization numbers are samples.",
           "ar": "الإعلانات في هذه الصفحة وهمية، وأرقام شهادات التفويض أمثلة فقط (عرض توضيحي).",
-          "de": "Die Anzeigen auf dieser Seite sind fiktiv; die Genehmigungsnummern sind Beispiele (DEMO).",
-          "ru": "Объявления на этой странице вымышлены; номера разрешений приведены в качестве примеров (DEMO)."
+          "de": "Die Anzeigen auf dieser Seite sind fiktiv; die Genehmigungsnummern sind Beispiele.",
+          "ru": "Объявления на этой странице вымышлены; номера разрешений приведены в качестве примеров."
         }
       },
       "version": "1.0.0",
@@ -1874,7 +1874,7 @@
         },
         "baslik": "",
         "metin": {
-          "tr": "Portre, belgesel ve natürmort; her çekimden sonra küçük bir seçki ve arşiv baskı. Görseller temsilîdir.",
+          "tr": "Portre, belgesel ve natürmort; her çekimden sonra küçük bir seçki ve arşiv baskı.",
           "en": "Portrait, documentary and still life; after every shoot, a small edit and an archival print. Images are representative.",
           "ar": "بورتريه ووثائقي وطبيعة صامتة؛ بعد كل جلسة مجموعة مختارة صغيرة وطبعة أرشيفية. الصور تمثيلية.",
           "de": "Porträt, Dokumentarfotografie und Stillleben; nach jedem Shooting eine kleine Auswahl und Archivdruck. Die Bilder sind symbolisch.",
@@ -2107,7 +2107,7 @@
           "ru": "Блокнот сезона"
         },
         "metin": {
-          "tr": "Karoya dokunun, notu açılsın. Kurgusal demo verileri.",
+          "tr": "Karoya dokunun, notu açılsın..",
           "en": "Tap a tile to open its note. Fictional demo figures.",
           "ar": "المس البطاقة ليظهر الملاحظة. بيانات تجريبية افتراضية.",
           "de": "Tippen Sie auf eine Kachel, um die Notiz zu öffnen. Fiktive Demo-Daten.",
@@ -2133,7 +2133,7 @@
           "ru": "Четыре обещания на каждой съёмке"
         },
         "description": {
-          "tr": "Kurgusal demo verileri.",
+          "tr": ".",
           "en": "Fictional demo figures.",
           "ar": "بيانات تجريبية افتراضية.",
           "de": "Fiktive Demo-Daten.",
@@ -2273,7 +2273,7 @@
           "ru": "Четыре обещания на каждой съёмке"
         },
         "metin": {
-          "tr": "Portrelerde yazılı model izni alınır; görseller temsilîdir, içerik kurgusaldır.",
+          "tr": "",
           "en": "Written model releases are obtained for portraits; images are representative and content is fictional.",
           "ar": "نحصل على إذن كتابي من الأشخاص في صور البورتريه؛ الصور تمثيلية والمحتوى افتراضي.",
           "de": "Für Porträts wird eine schriftliche Model-Freigabe eingeholt; Bilder sind repräsentativ und Inhalte sind fiktiv.",
@@ -2306,7 +2306,7 @@
           "ru": "Четыре обещания на каждой съёмке"
         },
         "description": {
-          "tr": "Portrelerde yazılı model izni alınır; görseller temsilîdir, içerik kurgusaldır.",
+          "tr": "",
           "en": "Written model releases are obtained for portraits; images are representative and content is fictional.",
           "ar": "نحصل على إذن كتابي من الأشخاص في صور البورتريه؛ الصور تمثيلية والمحتوى افتراضي.",
           "de": "Für Porträts wird eine schriftliche Model-Freigabe eingeholt; Bilder sind repräsentativ und Inhalte sind fiktiv.",
@@ -2377,7 +2377,7 @@
             "ru": "Письменное согласие модели"
           },
           "metin": {
-            "tr": "Portrelerde yazılı model izni alınır; görseller temsilîdir, içerik kurgusaldır.",
+            "tr": "",
             "en": "Written model releases are obtained for portraits; images are representative and content is fictional.",
             "ar": "نحصل على إذن كتابي من الأشخاص في صور البورتريه؛ الصور تمثيلية والمحتوى افتراضي.",
             "de": "Für Porträts wird eine schriftliche Model-Freigabe eingeholt; Bilder sind repräsentativ und Inhalte sind fiktiv.",
@@ -2728,7 +2728,7 @@
           "ru": "Tuz Atelier"
         },
         "panelText": {
-          "tr": "Görseller temsilidir; bu bir kurulum demosudur.",
+          "tr": "",
           "en": "Images are representative; this is a setup demo.",
           "ar": "الصور تمثيلية وهذا عرض تجريبي.",
           "de": "Die Bilder sind symbolisch; dies ist eine Einrichtungs-Demo.",
@@ -3091,7 +3091,7 @@
         },
         "nlText": {
           "tr": "Yeni duyurular için e-posta bırakın. Bu demo sitede veri saklanmaz.",
-          "en": "Leave your e-mail for new announcements. No data is stored on this demo site.",
+          "en": "Leave your e-mail for new announcements. No data is stored on this",
           "ar": "اترك بريدك الإلكتروني للإعلانات الجديدة. لا تُحفظ أي بيانات في هذا الموقع التجريبي.",
           "de": "Hinterlassen Sie Ihre E-Mail für neue Ankündigungen. Auf dieser Demo-Website werden keine Daten gespeichert.",
           "ru": "Оставьте e-mail, чтобы получать новые анонсы. На этом демо-сайте данные не сохраняются."
@@ -3187,7 +3187,7 @@
           "ru": "Шесть кадров, шесть тишин"
         },
         "metin": {
-          "tr": "Küçük resimlere dokunun ya da ok tuşlarını kullanın. Görseller temsilîdir.",
+          "tr": "Küçük resimlere dokunun ya da ok tuşlarını kullanın.",
           "en": "Tap the thumbnails or use the arrow keys. Images are representative.",
           "ar": "المس الصور المصغّرة أو استخدم مفاتيح الأسهم. الصور تمثيلية.",
           "de": "Tippen Sie auf die Vorschaubilder oder nutzen Sie die Pfeiltasten. Die Bilder sind symbolisch.",

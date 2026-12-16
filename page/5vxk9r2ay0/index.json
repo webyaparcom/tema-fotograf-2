@@ -8,10 +8,10 @@
     "ru": "Запись"
   },
   "description": {
-    "tr": "Çekim talebi (demo).",
-    "en": "Shoot request (demo).",
+    "tr": "Çekim talebi.",
+    "en": "Shoot request.",
     "ar": "طلب جلسة (تجريبي).",
-    "de": "Drehanfrage (Demo).",
+    "de": "Drehanfrage.",
     "ru": "Заявка на съемку (демо)."
   },
   "keyword": {

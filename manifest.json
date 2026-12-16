@@ -1,7 +1,7 @@
 {
   "name": "Tuz Atelier",
   "short_name": "Tuz Atelier",
-  "description": "Tuz Atelier: siyah-beyaz portre, belgesel, natürmort ve manzara fotoğrafı; arşiv baskı. Demo site; görseller temsilîdir.",
+  "description": "Tuz Atelier: black-and-white portrait, documentary, still life and landscape photography; archival prints.; images are representative.",
   "start_url": "/tr/",
   "scope": "/",
   "display": "standalone",
