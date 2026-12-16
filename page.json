@@ -102,7 +102,7 @@
         "ru": "Портфолио"
       },
       "description": {
-        "tr": "Siyah-beyaz seçki; görseller temsilîdir.",
+        "tr": "",
         "en": "A black-and-white edit; images are representative.",
         "ar": "مختارات بالأبيض والأسود؛ الصور تمثيلية.",
         "de": "Schwarz-Weiß-Auswahl; Bilder sind repräsentativ.",
@@ -132,10 +132,10 @@
         "ru": "Запись"
       },
       "description": {
-        "tr": "Çekim talebi (demo).",
-        "en": "Shoot request (demo).",
+        "tr": "Çekim talebi.",
+        "en": "Shoot request.",
         "ar": "طلب جلسة (تجريبي).",
-        "de": "Drehanfrage (Demo).",
+        "de": "Drehanfrage.",
         "ru": "Заявка на съемку (демо)."
       },
       "path": "teklif-al",
